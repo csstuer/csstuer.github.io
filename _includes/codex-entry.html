@@ -2,7 +2,16 @@
   <div style="font:600 1rem monospace;color:#379d82">&gt;_ &nbsp;CODEX CLI</div>
   <h2 class="mt-3 mb-2">Codex 终端</h2>
   <p class="text-muted">从手机或电脑连接到 Mac，使用终端账号登录。</p>
-  <a class="btn px-4 py-2" style="background:#73dfbc;color:#102720;border-radius:8px" href="{{ site.data.codex.url | escape }}" rel="noreferrer">登录远程终端 ↗</a>
+  <form id="connect-codex" data-url="{{ site.data.codex.url | escape }}" data-until="{{ site.data.codex.until | escape }}">
+    <div id="endpoint" class="mb-3">
+      <label for="tunnel">粘贴 Mac 上显示的临时 HTTPS 地址</label>
+      <input type="url" id="tunnel" class="form-control" autocomplete="off" placeholder="https://…" required>
+      <small>仅使用自己启动的隧道地址。</small>
+    </div>
+    <button class="btn px-4 py-2" style="background:#73dfbc;color:#102720;border-radius:8px">登录远程终端 ↗</button>
+    <button type="button" class="btn btn-link" id="change-url" hidden>更换地址</button>
+  </form>
   <p class="mt-3 mb-0 small text-muted">临时连接 · Mac 需保持在线</p>
   <p class="small mb-0 mt-2">正在使用这台 Mac？ <a href="http://127.0.0.1:8765/" rel="noreferrer">本机登录</a></p>
 </section>
+<script src="{{ '/assets/codex-entry.js' | relative_url }}" defer></script>
