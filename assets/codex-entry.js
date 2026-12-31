@@ -41,7 +41,11 @@
           return
         }
       }
-      if (!/^https:\/\/[a-z0-9-]+\.(?:trycloudflare\.com|(?:app\.)?lhr\.life)\/?$/.test(url)) {
+      if (field.hidden && !url) {
+        status.textContent = 'Cloudflare 隧道尚未就绪，请稍后重试。'
+        return
+      }
+      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(url)) {
         status.textContent = '请使用 Mac 显示的完整 HTTPS 隧道地址。'
         return
       }
