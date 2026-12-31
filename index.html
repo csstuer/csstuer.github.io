@@ -1,4 +1,13 @@
 ---
-layout: home
-# Index page
+layout: page
 ---
+{% include codex-entry.html %}
+{% for post in paginator.posts %}
+<article class="mb-4">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <p>{{ post.excerpt | strip_html | truncate: 200 | escape }}</p>
+</article>
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+  {% include post-paginator.html %}
+{% endif %}
